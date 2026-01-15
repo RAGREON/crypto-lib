@@ -77,13 +77,13 @@ namespace crypto::internal {
 
   private:
     static std::string 
-    process(std::string_view text, const std::string_view key) noexcept;
+    process(std::string_view text, std::string_view key, int k) noexcept;
 
     static std::string
-    encrypt(std::string_view plainText, const std::string_view key);
+    encrypt(std::string_view plainText, std::string_view key);
 
     static std::string
-    decrypt(std::string_view cipherText, const std::string_view key);
+    decrypt(std::string_view cipherText, std::string_view key);
 
     template<typename P>
     requires ::crypto::SymmetricPolicy<P>
